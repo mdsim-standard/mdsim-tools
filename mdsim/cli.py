@@ -9,8 +9,11 @@ app = typer.Typer(
     help="CLI tools for the MDSim manufacturing device simulation standard.",
 )
 
+validate_app = typer.Typer()
+app.add_typer(validate_app, name="validate", help="Validate an MDSim device package.")
 
-@app.command()
+
+@validate_app.callback(invoke_without_command=True)
 def validate(
     device_path: str = typer.Argument(help="Path to the device folder to validate"),
 ) -> None:
