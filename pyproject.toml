@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mdsim"
+version = "0.1.0"
+description = "CLI tools for the MDSim manufacturing device simulation standard"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.9"
+dependencies = [
+    "typer>=0.9",
+    "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+]
+
+[project.scripts]
+mdsim = "mdsim.cli:app"
+
+[tool.setuptools.packages.find]
+include = ["mdsim*"]
